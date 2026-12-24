@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kevin Eguida, computer science master's student at the University of Maryland. Research in robot navigation, crowd simulation, and machine learning.">
+  <title>Kevin Eguida | University of Maryland</title>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+<header id="top">
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+  </nav>
+  <button type="button" id="theme" hidden>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4L20 4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+    <span>Light mode</span>
+  </button>
+</header>
+<main>
+  <div class="profile">
+    <img src="media/kevin.jpg" width="220" height="203" alt="Kevin Eguida">
+    <div>
+      <h1>Kevin Eguida</h1>
+      <p>I’m a first-year master’s student in computer science at the University of Maryland, College Park. I work with <a href="https://www.cs.umd.edu/~dm/">Prof. Dinesh Manocha</a> in the <a href="https://umd-gamma-robotics.github.io/">GAMMA Lab</a>.</p>
+      <p>I study how people and robots move around one another in crowds. I’m especially interested in how we can use simulation to test whether a robot will navigate safely around people.</p>
+      <div class="links">
+        <a href="mailto:keguida11@gmail.com">Email</a>
+        <a href="Kevin-Eguida-CV.pdf">CV</a>
+        <a href="https://github.com/Kvnegd">GitHub</a>
+        <a href="https://www.linkedin.com/in/kevineguida/">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="research">
+    <h2>Research</h2>
+    <article id="crowds">
+      <a class="thumb" href="media/crowd.webp" data-figure="An early Isaac Sim experiment with a mobile robot and simulated pedestrians. The colored markers identify pedestrian tracks.">
+        <img src="media/crowd.webp" width="810" height="490" alt="Early Isaac Sim scene with a mobile robot among pedestrians">
+      </a>
+      <div>
+        <h3>Crowd simulation for robot navigation</h3>
+        <div class="meta">GAMMA Lab · University of Maryland · 2026–present</div>
+        <p>When a robot approaches, do simulated pedestrians slow down, yield, or pass it the way real people do? I reconstruct recorded encounters in NVIDIA Isaac Sim and compare simulated behavior with what happened in the recording.</p>
+        <details>
+          <summary>Methods</summary>
+          <p>I align CrowdBot video, LiDAR scans, and pedestrian and robot trajectories in Python. I use a LiDAR mesh for collisions and simulated sensor readings. For novel views of the static environment, I trained a 3D Gaussian splatting model on 443 frames from one recording and evaluated it on 61 held-out views.</p>
+          <p>I measure how much space people leave around the robot and how the crowd moves. I also keep the robot controller fixed while changing pedestrian models to see how often the robot reaches its goal, collides, or times out.</p>
+          <p class="note">The image shows an earlier Isaac Sim experiment with simplified geometry.</p>
+        </details>
+      </div>
+    </article>
+    <article id="dream">
+      <a class="thumb" href="media/dream.png" data-figure="DreamCatcher model architecture. The world model estimates the opponent’s position from the agent’s observations.">
+        <img src="media/dream.png" width="1400" height="736" alt="DreamCatcher world model and policy architecture">
+      </a>
+      <div>
+        <h3>DreamCatcher <span>— Opponent prediction under visual occlusion</span></h3>
+        <div class="meta">Kevin Eguida, Gavin Crisologo, Hyeontae Sung, Suhani Chaudhary</div>
+        <p>In a first-person game of hide-and-seek, we tested whether predicting an opponent’s location after losing sight of them helps an agent play. On unseen maps, our hider was tagged less often than the DreamerV3 baseline. The seeker results were inconclusive.</p>
+        <div class="links">
+          <a href="https://github.com/Kvnegd/CMSC848X_Final_Project/blob/main/CMSC848X_Final_Project/main.pdf">Course paper</a>
+          <a href="https://github.com/Kvnegd/CMSC848X_Final_Project">Code</a>
+          <a href="https://github.com/Kvnegd/CMSC848X_Final_Project/releases/tag/dreamcatcher-final-2026-12-11">Videos &amp; models</a>
+        </div>
+      </div>
+    </article>
+    <article id="speech">
+      <a class="thumb" href="UMDUndergraduateResearchDay2025.pdf" aria-label="Open the CANSL poster PDF">
+        <img src="media/cansl.png" alt="UMD Undergraduate Research Day poster on decoding linguistic speech features">
+      </a>
+      <div>
+        <h3>Decoding Linguistic Speech Features in the Brain</h3>
+        <div class="meta">Kevin Eguida, Charlie Fisher, Jonathan Z. Simon</div>
+        <p>At UMD’s Computational Auditory Neural Systems Laboratory, I trained models to identify when words and phonemes began from brain activity recorded as people listened to continuous speech.</p>
+        <a href="UMDUndergraduateResearchDay2025.pdf">Undergraduate Research Day poster (2025)</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <article id="watch">
+      <a class="thumb" href="media/watch.webp" data-figure="Weapon Watch · Mobile alerts and detection review">
+        <img src="media/watch.webp" loading="lazy" alt="Weapon Watch mobile app showing an alert and review screen">
+      </a>
+      <div>
+        <h3>Weapon Watch</h3>
+        <div class="meta">XFoundry · 2024–2025</div>
+        <p>I co-founded a team that built a firearm detection prototype for school safety. I fine-tuned a YOLOv11 detector and developed the mobile app for reviewing alerts. We placed second among more than 80 teams.</p>
+        <a href="https://kevineguida.myportfolio.com/weapon-watch">Project page</a>
+      </div>
+    </article>
+    <article id="door">
+      <a class="thumb" href="media/door.webp" data-figure="Door Knocker · Piezoelectric sensors and electronics on the test door">
+        <img src="media/door.webp" loading="lazy" alt="Sensors and a microcontroller wired to a wooden door">
+      </a>
+      <div>
+        <h3>Door Knocker</h3>
+        <div class="meta">Computer engineering capstone · 2025</div>
+        <p>We used piezoelectric sensors to recognize where and how someone knocks on a door. I connected our STM32 microcontroller to a React Native app over Bluetooth so users could configure and view knock patterns.</p>
+        <div class="links"><a href="https://kevineguida.myportfolio.com/door-knocker-capstone-project">Project page</a><a href="https://github.com/Kvnegd/ENEE408A-Capstone-Project-Door-Knocker">Code</a></div>
+      </div>
+    </article>
+    <article id="rover">
+      <a class="thumb" href="media/robot.webp" data-figure="Autonomous mobile robot · Chassis and infrared sensors">
+        <img src="media/robot.webp" loading="lazy" alt="Four-wheeled mobile robot with infrared sensors">
+      </a>
+      <div>
+        <h3>Solar-powered mobile robot</h3>
+        <div class="meta">Montgomery College · 2022</div>
+        <p>Two classmates and I built a robot that steers around obstacles. I programmed the motors to respond to infrared sensor readings and designed a 3D-printed mount for the solar panels.</p>
+        <a href="https://kevineguida.myportfolio.com/artifact-3">Project &amp; demo</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <dl>
+      <dt>2025 &amp; 2026</dt><dd><strong>NASA Kennedy Space Center</strong> · Software Development Intern
+      <p>I built a troubleshooting tool for launch console operators. I returned the following summer to work on Artemis software testing and simulate a cryogenic umbilical in ROS 2.</p></dd>
+      <dt>Fall 2025</dt><dd><strong>University of Maryland</strong> · Undergraduate Teaching Fellow
+      <p>I led weekly C programming discussions for over 20 students in ENEE 140.</p></dd>
+    </dl>
+  </section>
+  <section>
+    <h2>Education &amp; honors</h2>
+    <dl>
+      <dt>Expected 2028</dt><dd><strong>University of Maryland</strong> · M.S. in Computer Science</dd>
+      <dt>2025</dt><dd><strong>University of Maryland</strong> · B.S. in Computer Engineering
+      <p>NIH-funded UMD-REACH Scholar, Tau Beta Pi, Litton-Amecom and Kiewit Corporation scholarships.</p></dd>
+      <dt>2023</dt><dd><strong>Montgomery College</strong> · A.A. in General Studies</dd>
+    </dl>
+  </section>
+</main>
+<footer><a href="mailto:keguida11@gmail.com">keguida11@gmail.com</a><a href="#top">Back to top</a></footer>
+<dialog aria-labelledby="caption">
+  <form method="dialog"><button type="submit">Close</button></form>
+  <img alt="">
+  <p id="caption"></p>
+</dialog>
+</body>
+</html>
