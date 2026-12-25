@@ -45,18 +45,24 @@
   <section id="research">
     <h2>Research</h2>
     <article id="crowds">
-      <a class="thumb" href="media/crowd.webp" data-figure="An early Isaac Sim experiment with a mobile robot and simulated pedestrians. The colored markers identify pedestrian tracks.">
-        <img src="media/crowd.webp" width="810" height="490" alt="Early Isaac Sim scene with a mobile robot among pedestrians">
+      <a class="thumb" href="media/crowd-splat-passing.jpg" data-figure="Third-person view of the simulated robot passing pedestrians in an experimental Gaussian-splat reconstruction. Dataset credit below.">
+        <img src="media/crowd-splat-passing.jpg" width="960" height="540" alt="Simulated mobile robot passing pedestrians in a reconstructed market street">
       </a>
       <div>
         <h3>Crowd simulation for robot navigation</h3>
         <div class="meta">GAMMA Lab · University of Maryland · 2026–present</div>
         <p>When a robot approaches, do simulated pedestrians slow down, yield, or pass it the way real people do? I reconstruct recorded encounters in NVIDIA Isaac Sim and compare simulated behavior with what happened in the recording.</p>
+        <div class="links">
+          <a href="media/crowd-splat-crowd.jpg" data-figure="Third-person view of the simulated crowd in the reconstructed street." data-alt="Simulated mobile robot surrounded by pedestrians in a reconstructed street">Crowd view</a>
+          <a href="media/crowd-splat-onboard.jpg" data-figure="Onboard camera rendering from the simulated robot, showing the experimental Gaussian-splat street reconstruction." data-alt="Low-angle onboard camera view of simulated pedestrians in the reconstructed street">Onboard view</a>
+          <a href="https://github.com/Kvnegd/rss-crowd-model">Research code (private; sign-in and access required)</a>
+        </div>
+        <p class="note">Experimental Isaac Sim renders: simulated robot and pedestrians, with a Gaussian-splat reconstruction of the street. Smearing and unfilled grey areas remain. Derived from <a href="https://doi.org/10.5281/zenodo.17718871">CrowdBot_v2 (24 April MDS)</a> by Dominik Wojcikiewicz, Aude Billard and Diego Paez-Granados, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; see also the <a href="https://doi.org/10.21227/ak77-d722">original dataset paper</a>.</p>
         <details>
           <summary>Methods</summary>
           <p>I align CrowdBot video, LiDAR scans, and pedestrian and robot trajectories in Python. I use a LiDAR mesh for collisions and simulated sensor readings. For novel views of the static environment, I trained a 3D Gaussian splatting model on 443 frames from one recording and evaluated it on 61 held-out views.</p>
           <p>I measure how much space people leave around the robot and how the crowd moves. I also keep the robot controller fixed while changing pedestrian models to see how often the robot reaches its goal, collides, or times out.</p>
-          <p class="note">The image shows an earlier Isaac Sim experiment with simplified geometry.</p>
+          <p class="note">The Gaussian splats are used for visual appearance only; they do not determine collision geometry or simulated LiDAR measurements.</p>
         </details>
       </div>
     </article>

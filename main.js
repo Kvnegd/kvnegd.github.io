@@ -21,7 +21,7 @@ if (typeof dialog.showModal === 'function') {
       e.preventDefault();
       const img = dialog.querySelector('img');
       img.src = link.href;
-      img.alt = link.querySelector('img').alt;
+      img.alt = link.dataset.alt || link.querySelector('img')?.alt || link.textContent.trim();
       dialog.querySelector('#caption').textContent = link.dataset.figure;
       dialog.showModal();
     });
